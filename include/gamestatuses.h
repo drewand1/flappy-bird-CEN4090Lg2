@@ -6,6 +6,7 @@
 #include "statuses/playing.h"
 #include "statuses/gameover.h"
 #include "statuses/birdselect.h"
+#include "statuses/skinselect.h"
 
 namespace GameStatuses {	// Extra gamemodes
 	extern GameStatus flappyCrush;

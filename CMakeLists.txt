@@ -25,6 +25,7 @@ add_executable(prog
 	src/scoreboard.cpp
 	src/scoreprompt.cpp
 	src/statuses/birdselect.cpp
+	src/statuses/skinselect.cpp
 	src/statuses/menu.cpp
 	src/statuses/playing.cpp
 	src/statuses/gameover.cpp
