@@ -131,7 +131,7 @@ void tickPlaying(GameState& game, sf::RenderWindow& window) {
 		}
 		else if (game.bird.pos.y + BIRD_RADIUS >= VIEW_HEIGHT / 2.0f) {
 			game.bird.pos.y = VIEW_HEIGHT / 2.0f - BIRD_RADIUS;
-			game.bird.yVel = 0.0f;
+			if (game.bird.yVel > 0.0f) game.bird.yVel = 0.0f; // only stop upward motion, otherwise the bird stays stuck on the ceiling
 		}
 
 		for (auto const& pipe : game.pipes) {
@@ -144,7 +144,7 @@ void tickPlaying(GameState& game, sf::RenderWindow& window) {
 				}
 				else if (game.bird.pos.y + BIRD_RADIUS >= upperPipeBottom) {
 					game.bird.pos.y = upperPipeBottom - BIRD_RADIUS;
-					game.bird.yVel = 0.0f;
+					if (game.bird.yVel > 0.0f) game.bird.yVel = 0.0f;
 				}
 			}
 		}
