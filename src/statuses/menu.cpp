@@ -13,10 +13,16 @@ static sf::Texture menuBirdTex("rsc/textures/bird.png");
 static sf::Sprite menuBirdSprite(menuBirdTex);
 static sf::Font menuFont("rsc/fonts/PressStart2P-Regular.ttf");
 
+// Clicks on the menu can be for any of the corner buttons
+static void mousePressedMenu(GameState& game, const sf::Event::MouseButtonPressed* event) {
+	mouseBirdButton(game, event);
+	mouseSkinButtons(game, event);
+}
+
 // Defining the game status
 GameStatus GameStatuses::menu = {
 	.keyPressed = keyPressedMenu,
-	.mouseButtonPressed = mouseBirdButton,
+	.mouseButtonPressed = mousePressedMenu,
 	.draw = drawMenu,
 	.exit = exitMenu
 };
@@ -114,28 +120,11 @@ void drawMenu(const GameState& game, sf::RenderWindow& window) {
 	prompt.setPosition({VIEW_WIDTH / 2.0f, VIEW_HEIGHT * 0.68f});
 	window.draw(prompt);
 
-	// Background option, shows which theme is picked
-	sf::Text option(menuFont, "[B] Background: " + themes[game.bgTheme].name, static_cast<unsigned int>(VIEW_HEIGHT * 0.03f));
-	option.setFillColor(sf::Color::White);
-	option.setOutlineColor(sf::Color::Black);
-	option.setOutlineThickness(2.f);
-	sf::FloatRect optionBounds = option.getLocalBounds();
-	option.setOrigin(optionBounds.position + optionBounds.size / 2.0f);
-	option.setPosition({VIEW_WIDTH / 2.0f, VIEW_HEIGHT * 0.78f});
-	window.draw(option);
-
-	// Pipe option, same as the background one just below it
-	sf::Text pipeOption(menuFont, "[P] Pipes: " + pipeSkins[game.pipeSkin].name, static_cast<unsigned int>(VIEW_HEIGHT * 0.03f));
-	pipeOption.setFillColor(sf::Color::White);
-	pipeOption.setOutlineColor(sf::Color::Black);
-	pipeOption.setOutlineThickness(2.f);
-	sf::FloatRect pipeOptionBounds = pipeOption.getLocalBounds();
-	pipeOption.setOrigin(pipeOptionBounds.position + pipeOptionBounds.size / 2.0f);
-	pipeOption.setPosition({VIEW_WIDTH / 2.0f, VIEW_HEIGHT * 0.84f});
-	window.draw(pipeOption);
-
 	// Button that opens the bird picker
    	drawBirdButton(game, window);
+
+	// Buttons that open the background and pipe pickers, right next to the bird one
+	drawSkinButtons(game, window);
 }
 
 void exitMenu(GameState& game) {
