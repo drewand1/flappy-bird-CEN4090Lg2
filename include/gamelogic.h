@@ -58,6 +58,8 @@ struct GameState {
 	int bgTheme = 0; // which background theme is picked in the menu, doesnt get reset
 	int pipeSkin = 0; // same thing for the 
 	int birdSkin = 0;
+
+	GameStatus lastPlayingStatus;
 	
 	// Sounds and Music
 	sf::SoundBuffer flapBuffer;
