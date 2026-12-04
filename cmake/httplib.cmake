@@ -14,3 +14,7 @@ FetchContent_Declare(
 	GIT_SHALLOW TRUE
 )
 FetchContent_MakeAvailable(httplib)
+
+if(WIN32) # Because mingw defaults to windows 7 version number, breaking #error. Lmao.
+	target_compile_definitions(httplib INTERFACE _WIN32_WINNT=0x0A00)
+endif()

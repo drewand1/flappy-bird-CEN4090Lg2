@@ -31,6 +31,8 @@ void playGamemode(cenui::Frame* frame) {
 	} else {
 		setGameStatus(*globalGameState, GameStatuses::playing);
 	}
+
+	globalGameState->lastPlayingStatus = globalGameState->status;
 }
 
 cenui::Frame* makeGamemodeButton(std::string name, sf::Texture* tex) {

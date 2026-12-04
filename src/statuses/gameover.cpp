@@ -35,7 +35,8 @@ void mouseGameOver(GameState& game, const sf::Event::MouseButtonPressed* event) 
 
 		if (playAgainBounds.contains(mousePos)) {
 			resetGame(game);
-			playGame(game);
+			setGameStatus(game, game.lastPlayingStatus);
+			//playGame(game);
 		}
 		else if (menuBounds.contains(mousePos)) {
 			resetGame(game);
