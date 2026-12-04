@@ -17,3 +17,6 @@ can be built on its own with `cmake -S server -B build-server`.
 ```
 ./scoreboard_server [port (default 8080)] [score-file (default scores.txt)]
 ```
+
+## Video Presentation
+* [Watch the Project Video Presentation](https://youtu.be/WNMu3mcMV4U)
